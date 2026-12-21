@@ -1,7 +1,10 @@
 node_modules
 build
-writer/build
+software/writer/build
 todo.txt
 futurefunctions.txt
 test_output
 __pycache__
+*.kicad_prl
+*-backups/
+fp-info-cache

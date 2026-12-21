@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: fonter/web
+        working-directory: software/fonter/web
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: fonter/web/package-lock.json
+          cache-dependency-path: software/fonter/web/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -46,7 +46,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: fonter/web/dist
+          path: software/fonter/web/dist
 
   deploy:
     needs: build
