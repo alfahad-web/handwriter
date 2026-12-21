@@ -321,6 +321,45 @@ void applyStrokeJoins(QVector<LayoutGlyph> *glyphs, double joinDistMm) {
         right.polylinesCm[ri] = rightTrimmed;
     }
 }
+
+void applyVerticalStretchByX(QVector<LayoutGlyph> *glyphs, double stretchMmPerCm) {
+    if (!glyphs || glyphs->isEmpty()) return;
+    if (qAbs(stretchMmPerCm) <= 1e-12) return;
+
+    bool hasPoint = false;
+    double minX = 0.0;
+    double avgY = 0.0;
+    int count = 0;
+    for (const LayoutGlyph &g : *glyphs) {
+        for (const QVector<QPointF> &poly : g.polylinesCm) {
+            for (const QPointF &p : poly) {
+                if (!hasPoint) {
+                    minX = p.x();
+                    hasPoint = true;
+                } else {
+                    minX = qMin(minX, p.x());
+                }
+                avgY += p.y();
+                ++count;
+            }
+        }
+    }
+    if (!hasPoint || count <= 0) return;
+    avgY /= static_cast<double>(count);
+
+    const double coeffPerCm = stretchMmPerCm / 10.0;
+    for (LayoutGlyph &g : *glyphs) {
+        for (QVector<QPointF> &poly : g.polylinesCm) {
+            for (QPointF &p : poly) {
+                const double rightCm = qMax(0.0, p.x() - minX);
+                const double gain = coeffPerCm * rightCm;
+                const double dy = p.y() - avgY;
+                p.setY(avgY + dy * (1.0 + gain));
+            }
+        }
+        g.bboxCm = bboxOfPolys(g.polylinesCm);
+    }
+}
 }
 
 LayoutResult LayoutEngine::layout(
@@ -336,6 +375,7 @@ LayoutResult LayoutEngine::layout(
     double hyCm,
     double lineHeightCm,
     double joinDistMm,
+    double verticalStretchFactorMmPerCm,
     const QHash<int, QPointF> &forcedBottomLeftCmByDocIndex
 ) {
     LayoutResult res;
@@ -540,6 +580,7 @@ LayoutResult LayoutEngine::layout(
     }
 
     applyStrokeJoins(&res.glyphs, joinDistMm);
+    applyVerticalStretchByX(&res.glyphs, verticalStretchFactorMmPerCm);
 
     if (text.isEmpty()) {
         res.totalHeightCm = pageHeightCm;

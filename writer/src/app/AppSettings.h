@@ -22,6 +22,7 @@ class AppSettings : public QObject {
     Q_PROPERTY(double xErrorMm READ xErrorMm WRITE setXErrorMm NOTIFY xErrorMmChanged)
     Q_PROPERTY(double yErrorNearMm READ yErrorNearMm WRITE setYErrorNearMm NOTIFY yErrorNearMmChanged)
     Q_PROPERTY(double yErrorMm READ yErrorMm WRITE setYErrorMm NOTIFY yErrorMmChanged)
+    Q_PROPERTY(double verticalStretchFactor READ verticalStretchFactor WRITE setVerticalStretchFactor NOTIFY verticalStretchFactorChanged)
     Q_PROPERTY(double simplifyToleranceMm READ simplifyToleranceMm WRITE setSimplifyToleranceMm NOTIFY simplifyToleranceMmChanged)
     Q_PROPERTY(double minSegmentMm READ minSegmentMm WRITE setMinSegmentMm NOTIFY minSegmentMmChanged)
     Q_PROPERTY(double collinearToleranceMm READ collinearToleranceMm WRITE setCollinearToleranceMm NOTIFY collinearToleranceMmChanged)
@@ -93,6 +94,9 @@ public:
     double yErrorMm() const { return m_yErrorMm; }
     void setYErrorMm(double v);
 
+    double verticalStretchFactor() const { return m_verticalStretchFactor; }
+    void setVerticalStretchFactor(double v);
+
     double simplifyToleranceMm() const { return m_simplifyToleranceMm; }
     void setSimplifyToleranceMm(double v);
 
@@ -161,6 +165,7 @@ signals:
     void xErrorMmChanged();
     void yErrorNearMmChanged();
     void yErrorMmChanged();
+    void verticalStretchFactorChanged();
     void simplifyToleranceMmChanged();
     void minSegmentMmChanged();
     void collinearToleranceMmChanged();
@@ -198,6 +203,7 @@ private:
     double m_xErrorMm = 0.0;
     double m_yErrorNearMm = 0.0;
     double m_yErrorMm = 0.0;
+    double m_verticalStretchFactor = 0.0;
     double m_simplifyToleranceMm = 0.0;
     double m_minSegmentMm = 0.05;
     double m_collinearToleranceMm = 0.02;

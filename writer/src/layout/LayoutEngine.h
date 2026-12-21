@@ -43,6 +43,7 @@ public:
         double hyCm,
         double lineHeightCm,
         double joinDistMm,
+        double verticalStretchFactorMmPerCm,
         const QHash<int, QPointF> &forcedBottomLeftCmByDocIndex
     );
 };

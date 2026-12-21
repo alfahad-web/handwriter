@@ -31,6 +31,7 @@ QJsonObject settingsToJson(const AppSettings *st) {
     o.insert(QStringLiteral("xErrorMm"), st->xErrorMm());
     o.insert(QStringLiteral("yErrorNearMm"), st->yErrorNearMm());
     o.insert(QStringLiteral("yErrorMm"), st->yErrorMm());
+    o.insert(QStringLiteral("verticalStretchFactor"), st->verticalStretchFactor());
     o.insert(QStringLiteral("simplifyToleranceMm"), st->simplifyToleranceMm());
     o.insert(QStringLiteral("minSegmentMm"), st->minSegmentMm());
     o.insert(QStringLiteral("collinearToleranceMm"), st->collinearToleranceMm());
@@ -67,6 +68,7 @@ void applySettingsFromJson(AppSettings *st, const QJsonObject &o) {
     if (o.contains(QStringLiteral("xErrorMm"))) st->setXErrorMm(o.value(QStringLiteral("xErrorMm")).toDouble());
     if (o.contains(QStringLiteral("yErrorNearMm"))) st->setYErrorNearMm(o.value(QStringLiteral("yErrorNearMm")).toDouble());
     if (o.contains(QStringLiteral("yErrorMm"))) st->setYErrorMm(o.value(QStringLiteral("yErrorMm")).toDouble());
+    if (o.contains(QStringLiteral("verticalStretchFactor"))) st->setVerticalStretchFactor(o.value(QStringLiteral("verticalStretchFactor")).toDouble());
     if (o.contains(QStringLiteral("simplifyToleranceMm"))) st->setSimplifyToleranceMm(o.value(QStringLiteral("simplifyToleranceMm")).toDouble());
     if (o.contains(QStringLiteral("minSegmentMm"))) st->setMinSegmentMm(o.value(QStringLiteral("minSegmentMm")).toDouble());
     if (o.contains(QStringLiteral("collinearToleranceMm"))) st->setCollinearToleranceMm(o.value(QStringLiteral("collinearToleranceMm")).toDouble());

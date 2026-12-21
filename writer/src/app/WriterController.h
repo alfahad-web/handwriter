@@ -154,6 +154,7 @@ private:
         double xErrorMm = 0.0;
         double yErrorNearMm = 0.0;
         double yErrorMm = 0.0;
+        double verticalStretchFactor = 0.0;
         double simplifyToleranceMm = 0.0;
         double minSegmentMm = 0.05;
         double collinearToleranceMm = 0.02;

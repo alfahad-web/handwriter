@@ -168,6 +168,15 @@ void AppSettings::setYErrorMm(double v) {
     emit anyChanged();
 }
 
+void AppSettings::setVerticalStretchFactor(double v) {
+    if (!std::isfinite(v)) v = 0;
+    if (qFuzzyCompare(m_verticalStretchFactor, v)) return;
+    emit aboutToChange();
+    m_verticalStretchFactor = v;
+    emit verticalStretchFactorChanged();
+    emit anyChanged();
+}
+
 void AppSettings::setSimplifyToleranceMm(double v) {
     if (!std::isfinite(v) || v < 0) v = 0;
     if (qFuzzyCompare(m_simplifyToleranceMm, v)) return;
@@ -327,6 +336,7 @@ void AppSettings::load() {
     setXErrorMm(s.value("xErrorMm", m_xErrorMm).toDouble());
     setYErrorNearMm(s.value("yErrorNearMm", m_yErrorNearMm).toDouble());
     setYErrorMm(s.value("yErrorMm", m_yErrorMm).toDouble());
+    setVerticalStretchFactor(s.value("verticalStretchFactor", m_verticalStretchFactor).toDouble());
     setSimplifyToleranceMm(s.value("simplifyToleranceMm", m_simplifyToleranceMm).toDouble());
     setMinSegmentMm(s.value("minSegmentMm", m_minSegmentMm).toDouble());
     setCollinearToleranceMm(s.value("collinearToleranceMm", m_collinearToleranceMm).toDouble());
@@ -365,6 +375,7 @@ void AppSettings::save() {
     s.setValue("xErrorMm", m_xErrorMm);
     s.setValue("yErrorNearMm", m_yErrorNearMm);
     s.setValue("yErrorMm", m_yErrorMm);
+    s.setValue("verticalStretchFactor", m_verticalStretchFactor);
     s.setValue("simplifyToleranceMm", m_simplifyToleranceMm);
     s.setValue("minSegmentMm", m_minSegmentMm);
     s.setValue("collinearToleranceMm", m_collinearToleranceMm);

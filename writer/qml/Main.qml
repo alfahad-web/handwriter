@@ -1242,6 +1242,23 @@ ApplicationWindow {
                     value: Math.round(writerController.settings.yErrorMm * 10)
                     onValueModified: writerController.settings.yErrorMm = value / 10.0
                 }
+                Label { text: "Vertical stretch factor (mm/cm)"; font.bold: true; color: root.settingsTitleColor }
+                Label {
+                    text: "Stretches around average stroke height. As writing goes right, top points move up and bottom points move down."
+                    wrapMode: Text.Wrap
+                    Layout.fillWidth: true
+                    color: "#3f3f46"
+                    font.pixelSize: 11
+                }
+                SpinBox {
+                    from: -500
+                    to: 500
+                    stepSize: 1
+                    editable: true
+                    wheelEnabled: true
+                    value: Math.round(writerController.settings.verticalStretchFactor * 100)
+                    onValueModified: writerController.settings.verticalStretchFactor = value / 100.0
+                }
 
                 Label { text: "Path simplification"; font.bold: true; color: root.settingsTitleColor }
                 Label {

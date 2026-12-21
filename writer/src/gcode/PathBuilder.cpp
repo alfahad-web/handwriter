@@ -225,6 +225,7 @@ PathBuildWithPageMap PathBuilder::buildWithPageMapFromController(WriterControlle
         st->hyCm(),
         st->lineHeightCm(),
         st->joinDistMm(),
+        st->verticalStretchFactor(),
         ctrl->manualAnchors()
     );
     return buildWithPageMap(layout, st);

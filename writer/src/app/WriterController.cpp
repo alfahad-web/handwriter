@@ -498,6 +498,7 @@ void WriterController::resetToEmptyProject(bool resetSettingsToDefaults) {
         m_settings->setXErrorMm(0.0);
         m_settings->setYErrorNearMm(0.0);
         m_settings->setYErrorMm(0.0);
+        m_settings->setVerticalStretchFactor(0.0);
         m_settings->setSimplifyToleranceMm(0.0);
         m_settings->setMinSegmentMm(0.05);
         m_settings->setCollinearToleranceMm(0.02);
@@ -550,6 +551,7 @@ WriterController::HistoryState WriterController::makeHistoryState() const {
         s.xErrorMm = m_settings->xErrorMm();
         s.yErrorNearMm = m_settings->yErrorNearMm();
         s.yErrorMm = m_settings->yErrorMm();
+        s.verticalStretchFactor = m_settings->verticalStretchFactor();
         s.simplifyToleranceMm = m_settings->simplifyToleranceMm();
         s.minSegmentMm = m_settings->minSegmentMm();
         s.collinearToleranceMm = m_settings->collinearToleranceMm();
@@ -588,6 +590,7 @@ void WriterController::applySettingsSnapshot(const HistoryState &state) {
     m_settings->setXErrorMm(state.xErrorMm);
     m_settings->setYErrorNearMm(state.yErrorNearMm);
     m_settings->setYErrorMm(state.yErrorMm);
+    m_settings->setVerticalStretchFactor(state.verticalStretchFactor);
     m_settings->setSimplifyToleranceMm(state.simplifyToleranceMm);
     m_settings->setMinSegmentMm(state.minSegmentMm);
     m_settings->setCollinearToleranceMm(state.collinearToleranceMm);

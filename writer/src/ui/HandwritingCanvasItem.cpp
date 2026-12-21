@@ -201,6 +201,7 @@ void HandwritingCanvasItem::rebuildLayout() {
         st->hyCm(),
         st->lineHeightCm(),
         st->joinDistMm(),
+        st->verticalStretchFactor(),
         forcedAnchorsForLayout()
     );
     m_ctrl->notifyLineHeightCollision(m_layout.anyGlyphExceedsLineHeight);
