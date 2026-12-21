@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "kicad-components")(type "KiCad")(uri "/run/media/alfahad/fahad/electronics circuits/kicad-components/kicad-components.kicad_sym")(options "")(descr "Shared personal KiCad components"))
+)

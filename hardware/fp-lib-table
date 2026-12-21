@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kicad-components")(type "KiCad")(uri "/run/media/alfahad/fahad/electronics circuits/kicad-components/kicad-components.pretty")(options "")(descr "Shared personal KiCad footprints"))
+)
